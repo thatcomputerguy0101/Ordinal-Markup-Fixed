@@ -2048,23 +2048,29 @@ function time(x) {
   return timeOut;
 }
 
-function copyStringToClipboard(str) {
-  var el = document.createElement("textarea");
-  el.value = str;
-  el.setAttribute("readonly", "");
-  el.style = {
-    position: "absolute",
-    left: "-9999px"
-  };
-  document.body.appendChild(el);
-  copyToClipboard(el);
-  document.body.removeChild(el);
+async function copyStringToClipboard(str) {
+  if (navigator.clipboard !== undefined) {
+    await navigator.clipboard.writeText(str)
+  } else {
+    var el = document.createElement("textarea");
+    el.value = str;
+    el.setAttribute("readonly", "");
+    el.style = {
+      position: "absolute",
+      left: "-9999px"
+    };
+    document.body.appendChild(el);
+    copyToClipboard(el);
+    document.body.removeChild(el);
+  }
   $.notify("Copied to clipboard!","success");
 }
 
-function copyToClipboard(el) {
+async function copyToClipboard(el) {
   el = typeof el === "string" ? document.querySelector(el) : el;
-  if (navigator.userAgent.match(/ipad|ipod|iphone/i)) {
+  if (navigator.clipboard !== undefined) {
+    await copyStringToClipboard(el.innerText)
+  } else if (navigator.userAgent.match(/ipad|ipod|iphone/i)) {
     var editable = el.contentEditable;
     var readOnly = el.readOnly;
     el.contentEditable = true;

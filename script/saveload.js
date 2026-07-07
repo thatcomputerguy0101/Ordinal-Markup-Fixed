@@ -343,7 +343,7 @@ function save() {
   };
 }
 // hi
-function exporty(file=0) {
+async function exporty(file=0) {
   if(file) {
     save();
     let file = new Blob([btoa(JSON.stringify(game))], {type: "text/plain"})
@@ -354,7 +354,7 @@ function exporty(file=0) {
     a.click()
     $.notify("File Export Successful!","success")
   } else {
-    copyStringToClipboard(btoa(JSON.stringify(game)));
+    await copyStringToClipboard(btoa(JSON.stringify(game)));
   }
   if (inPublicTesting()) {$.notify("Warning! This is a Public Testing save! You will not be able to import this save into the base game","warn")}
 }
